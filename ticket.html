@@ -14,23 +14,57 @@
   #page { position: relative; width: 100%; }
   #page img { display: block; width: 100%; height: auto; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
   .hs { position: absolute; display: block; -webkit-tap-highlight-color: transparent; }
+  .dt { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; line-height: 1; pointer-events: none;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
+  .dt b { font-weight: 700; margin-right: .3em; }
+  .dt i { font-style: normal; font-weight: 500; }
+  #pin { position: fixed; top: 0; left: 0; width: 100%; z-index: 10; height: calc(100vw * 0.17009);
+         background: url("ticket1.png") no-repeat 0 0 / 100% auto; }
 </style>
 </head>
 <body>
 <div id="frame">
   <div id="page">
     <img src="ticket1.png">
-    <a class="hs" href="qrcode.html" style="left:58.29%;top:22.19%;width:29.06%;height:1.80%"></a>
-    <a class="hs" href="identity.html" style="left:36.58%;top:28.34%;width:25.98%;height:1.52%"></a>
-    <a class="hs" href="age.html" style="left:68.21%;top:28.22%;width:23.59%;height:1.84%"></a>
-    <a class="hs" href="ticketnumber.html" style="left:86.15%;top:89.10%;width:10.26%;height:2.60%"></a>
-    <a class="hs" href="barcode.html" style="left:84.10%;top:95.17%;width:13.50%;height:3.08%"></a>
-    <a class="hs" href="back.html" style="left:0.85%;top:0.94%;width:13.33%;height:2.08%"></a>
+    <div class="dt" style="left:15.90%;top:5.37%;width:69.91%;height:1.48%;background:#ffffff;color:#1f2a37"><span><b>Last refreshed:</b><i class="t"></i></span></div>
+    <a class="hs" href="qrcode.html" style="left:59.83%;top:22.11%;width:26.15%;height:2.04%"></a>
+    <a class="hs" href="identity.html" style="left:35.90%;top:28.30%;width:26.84%;height:1.64%"></a>
+    <a class="hs" href="age.html" style="left:67.86%;top:28.34%;width:24.79%;height:1.68%"></a>
+    <a class="hs" href="ticketnumber.html" style="left:85.30%;top:89.30%;width:11.11%;height:2.24%"></a>
+    <a class="hs" href="barcode.html" style="left:84.96%;top:95.65%;width:11.11%;height:2.32%"></a>
   </div>
 </div>
+<div id="pin">
+    <a class="hs" href="home.html" style="left:1.37%;top:28.64%;width:12.48%;height:42.21%"></a>
+</div>
 <script>
-  ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev =>
-    document.addEventListener(ev, e => e.preventDefault()));
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { e.preventDefault(); });
+  });
+  (function () {
+    var D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    function stamp() {
+      var d = new Date(), h = d.getHours(), m = d.getMinutes();
+      return D[d.getDay()] + ' ' + d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear() + ' ' +
+             (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? 'am' : 'pm');
+    }
+    function fit() {
+      document.querySelectorAll('.dt').forEach(function (el) {
+        var s = el.firstElementChild, fs = el.clientHeight * 0.62;
+        el.style.fontSize = fs + 'px';
+        while (s.offsetWidth > el.clientWidth - 4 && fs > 6) { fs -= 1; el.style.fontSize = fs + 'px'; }
+      });
+    }
+    function tick() {
+      document.querySelectorAll('.dt .t').forEach(function (t) { t.textContent = stamp(); });
+      fit();
+    }
+    tick();
+    setInterval(tick, 1000);
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', tick);
+  })();
 </script>
 </body>
 </html>
