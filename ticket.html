@@ -1,1 +1,37 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<title>Home</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; touch-action: manipulation; overscroll-behavior: none; }
+  #frame { position: fixed; inset: 0; background: #fff; overflow: hidden; }
+  #page { position: absolute; left: 0; bottom: 0; width: 100%; }
+  #page img { display: block; width: 100%; height: auto; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+  .hs { position: absolute; display: block; -webkit-tap-highlight-color: transparent; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="page">
+    <img src="ticket1.png">
+    <a class="hs" href="qrcode.html" style="left:60.17%;top:22.71%;width:26.15%;height:1.16%"></a>
+    <a class="hs" href="identity.html" style="left:35.73%;top:28.42%;width:24.79%;height:1.52%"></a>
+    <a class="hs" href="age.html" style="left:68.21%;top:28.42%;width:21.37%;height:1.64%"></a>
+    <a class="hs" href="ticketnumber.html" style="left:87.18%;top:89.54%;width:7.86%;height:1.84%"></a>
+    <a class="hs" href="barcode.html" style="left:84.96%;top:95.81%;width:10.26%;height:2.48%"></a>
+    <a class="hs" href="javascript:history.back()" style="left:3.25%;top:1.02%;width:8.55%;height:2.28%"></a>
+  </div>
+</div>
+<script>
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev =>
+    document.addEventListener(ev, e => e.preventDefault()));
+</script>
+</body>
+</html>
 
