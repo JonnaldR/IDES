@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<title>Home</title>
+<style>
+  html, body { margin: 0; background: #ffffff; touch-action: pan-y; }
+  #frame { background: #ffffff; }
+  #page { position: relative; width: 100%; }
+  #page img { display: block; width: 100%; height: auto; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+  .hs { position: absolute; display: block; -webkit-tap-highlight-color: transparent; }
+  .cd { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; line-height: 1; pointer-events: none;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  .cd .l { font-weight: 500; margin-right: .35em; }
+  .cd .t { font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="page">
+    <img src="qrcode1.png">
+    <div class="cd" data-secs="120" data-end="loop" data-go="" style="left:30.43%;top:51.77%;width:38.80%;height:3.45%;background:#ffffff;color:#1f2a37"><span><span class="l">QR expires</span><b class="t">02:00</b></span></div>
+    <a class="hs" href="ticket.html" style="left:79.32%;top:1.61%;width:18.80%;height:4.87%"></a>
+  </div>
+</div>
+<script>
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { e.preventDefault(); });
+  });
+  (function () {
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+    function fit() {
+      document.querySelectorAll('.cd').forEach(function (el) {
+        var s = el.firstElementChild, fs = el.clientHeight * 0.62;
+        el.style.fontSize = fs + 'px';
+        while (s.offsetWidth > el.clientWidth - 4 && fs > 6) { fs -= 1; el.style.fontSize = fs + 'px'; }
+      });
+    }
+    var timers = [];
+    function startAll() {
+      timers = [];
+      document.querySelectorAll('.cd').forEach(function (el) {
+        var secs = parseInt(el.getAttribute('data-secs'), 10) || 120;
+        timers.push({ el: el, secs: secs, end: Date.now() + secs * 1000, mode: el.getAttribute('data-end'), go: el.getAttribute('data-go'), gone: false });
+      });
+    }
+    function render() {
+      timers.forEach(function (t) {
+        var left = Math.max(0, Math.ceil((t.end - Date.now()) / 1000));
+        t.el.querySelector('.t').textContent = pad(Math.floor(left / 60)) + ':' + pad(left % 60);
+        if (left === 0) {
+          if (t.mode === 'loop') { t.end = Date.now() + t.secs * 1000; }
+          else if (t.mode === 'go' && t.go && !t.gone) { t.gone = true; location.href = t.go; }
+        }
+      });
+      fit();
+    }
+    startAll(); render();
+    setInterval(render, 250);
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { startAll(); render(); } });
+  })();
+</script>
+</body>
+</html>
