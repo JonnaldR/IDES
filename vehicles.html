@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<title>Home</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; touch-action: manipulation; overscroll-behavior: none; }
+  #frame { position: fixed; inset: 0; background: #fff; overflow: hidden; }
+  #page { position: absolute; left: 0; bottom: 0; width: 100%; }
+  #page img { display: block; width: 100%; height: auto; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+  .hs { position: absolute; display: block; -webkit-tap-highlight-color: transparent; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="page">
+    <img src="vehicles1.jpeg">
+    <a class="hs" href="vehicleload.html" style="left:4.96%;top:9.36%;width:89.57%;height:60.96%"></a>
+    <a class="hs" href="home.html" style="left:4.79%;top:89.22%;width:12.14%;height:5.69%"></a>
+    <a class="hs" href="ticketmenu.html" style="left:42.91%;top:89.38%;width:14.19%;height:6.10%"></a>
+    <a class="hs" href="payments.html" style="left:61.20%;top:89.55%;width:15.90%;height:6.52%"></a>
+    <a class="hs" href="profile.html" style="left:82.22%;top:89.47%;width:14.19%;height:6.27%"></a>
+  </div>
+</div>
+<script>
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { e.preventDefault(); });
+  });
+</script>
+</body>
+</html>
