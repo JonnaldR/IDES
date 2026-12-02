@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<title>Home</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; touch-action: manipulation; overscroll-behavior: none; }
+  #frame { position: fixed; inset: 0; background: #fff; overflow: hidden; }
+  #page { position: absolute; left: 0; bottom: 0; width: 100%; }
+  #page img { display: block; width: 100%; height: auto; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+  .hs { position: absolute; display: block; -webkit-tap-highlight-color: transparent; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="page">
+    <img src="verify1.jpeg">
+    <a class="hs" href="ticketmenu.html" style="left:75.13%;top:0.77%;width:20.85%;height:5.71%"></a>
+  </div>
+</div>
+<script>
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { e.preventDefault(); });
+  });
+</script>
+</body>
+</html>
