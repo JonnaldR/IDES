@@ -9,8 +9,8 @@
 <meta name="robots" content="noindex">
 <title>Home</title>
 <style>
-  html, body { margin: 0; background: #fff; touch-action: pan-y; }
-  #frame { background: #fff; }
+  html, body { margin: 0; background: #ffffff; touch-action: pan-y; overscroll-behavior-y: none; }
+  #frame { background: #ffffff; }
   #page { position: relative; width: 100%; }
   #page img { display: block; width: 100%; height: auto; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
   .hs { position: absolute; display: block; -webkit-tap-highlight-color: transparent; }
@@ -18,7 +18,8 @@
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
   .dt b { font-weight: 700; margin-right: .3em; }
   .dt i { font-style: normal; font-weight: 500; }
-  #pin { position: fixed; top: 0; left: 0; width: 100%; z-index: 10; height: calc(100vw * 0.17009);
+  .cover { position: absolute; left: 0; top: 0; width: 100%; height: 3.73%; background: #ffffff; }
+  #pin { position: fixed; top: 0; left: 0; width: 100%; z-index: 10; height: calc(100vw * 0.15983);
          background: url("ticket1.png") no-repeat 0 0 / 100% auto; }
 </style>
 </head>
@@ -26,16 +27,17 @@
 <div id="frame">
   <div id="page">
     <img src="ticket1.png">
-    <div class="dt" style="left:15.90%;top:5.37%;width:69.91%;height:1.48%;background:#ffffff;color:#1f2a37"><span><b>Last refreshed:</b><i class="t"></i></span></div>
-    <a class="hs" href="qrcode.html" style="left:59.83%;top:22.11%;width:26.15%;height:2.04%"></a>
-    <a class="hs" href="identity.html" style="left:35.90%;top:28.30%;width:26.84%;height:1.64%"></a>
-    <a class="hs" href="age.html" style="left:67.86%;top:28.34%;width:24.79%;height:1.68%"></a>
-    <a class="hs" href="ticketnumber.html" style="left:85.30%;top:89.30%;width:11.11%;height:2.24%"></a>
-    <a class="hs" href="barcode.html" style="left:84.96%;top:95.65%;width:11.11%;height:2.32%"></a>
+    <div class="cover"></div>
+    <div class="dt" style="left:16.58%;top:5.33%;width:69.74%;height:1.48%;background:#ffffff;color:#1f2a37"><span><b>Last refreshed:</b><i class="t"></i></span></div>
+    <a class="hs" href="qrcode.html" style="left:58.63%;top:22.07%;width:29.06%;height:1.92%"></a>
+    <a class="hs" href="identity.html" style="left:35.90%;top:28.34%;width:26.15%;height:1.44%"></a>
+    <a class="hs" href="age.html" style="left:66.67%;top:28.10%;width:22.74%;height:1.96%"></a>
+    <a class="hs" href="ticketnumber.html" style="left:85.47%;top:89.26%;width:10.43%;height:2.32%"></a>
+    <a class="hs" href="barcode.html" style="left:85.47%;top:95.37%;width:10.43%;height:2.80%"></a>
   </div>
 </div>
 <div id="pin">
-    <a class="hs" href="home.html" style="left:1.37%;top:28.64%;width:12.48%;height:42.21%"></a>
+    <a class="hs" href="home.html" style="left:3.42%;top:33.69%;width:7.69%;height:41.71%"></a>
 </div>
 <script>
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) {
