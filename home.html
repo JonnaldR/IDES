@@ -11,12 +11,22 @@
 <style>
   html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; touch-action: manipulation; overscroll-behavior: none; }
   #frame { position: fixed; inset: 0; background: #fff; overflow: hidden; }
-  #frame img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; -webkit-user-select: none; user-select: none; }
+  #page { position: absolute; left: 0; bottom: 0; width: 100%; }
+  #page img { display: block; width: 100%; height: auto; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+  .hs { position: absolute; display: block; -webkit-tap-highlight-color: transparent; }
 </style>
 </head>
 <body>
 <div id="frame">
-  <img src="home1.jpeg">
+  <div id="page">
+    <img src="home1.jpeg">
+    <a class="hs" href="loading.html" style="left:7.35%;top:16.64%;width:86.15%;height:27.67%"></a>
+    <a class="hs" href="ticket.html" style="left:6.84%;top:75.86%;width:86.50%;height:11.56%"></a>
+    <a class="hs" href="vehicles.html" style="left:22.22%;top:89.57%;width:16.07%;height:5.45%"></a>
+    <a class="hs" href="ticketmenu.html" style="left:41.88%;top:89.74%;width:15.90%;height:5.53%"></a>
+    <a class="hs" href="payments.html" style="left:61.54%;top:89.74%;width:16.24%;height:5.70%"></a>
+    <a class="hs" href="profile.html" style="left:82.22%;top:89.66%;width:13.85%;height:5.70%"></a>
+  </div>
 </div>
 <script>
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev =>
