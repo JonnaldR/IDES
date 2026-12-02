@@ -2,13 +2,16 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
 <title>Home</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #000; }
-  #frame { position: relative; width: 100%; height: 100dvh; overflow: hidden; }
-  #frame img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; display: none; }
+  html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; touch-action: manipulation; overscroll-behavior: none; }
+  #frame { position: fixed; inset: 0; background: #fff; overflow: hidden; }
+  #frame img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; display: none; -webkit-user-select: none; user-select: none; }
   #frame img.show { display: block; }
 </style>
 </head>
@@ -37,6 +40,9 @@
       imgs[0].classList.add('show');
     }
   });
+  // block pinch-zoom on iPhone
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev =>
+    document.addEventListener(ev, e => e.preventDefault()));
 </script>
 </body>
 </html>
