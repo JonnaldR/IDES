@@ -9,15 +9,18 @@
 <meta name="robots" content="noindex">
 <title>Home</title>
 <style>
-  html, body { margin: 0; background: #fff; touch-action: pan-y; }
-  img { display: block; width: 100%; height: auto; -webkit-user-select: none; user-select: none; }
+  html, body { margin: 0; height: 100%; background: #fff; overflow: hidden; touch-action: manipulation; overscroll-behavior: none; }
+  #frame { position: fixed; inset: 0; background: #fff; overflow: hidden; }
+  #frame img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; -webkit-user-select: none; user-select: none; }
 </style>
 </head>
 <body>
+<div id="frame">
   <img src="home1.jpeg">
-  <script>
-    ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev =>
-      document.addEventListener(ev, e => e.preventDefault()));
-  </script>
+</div>
+<script>
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev =>
+    document.addEventListener(ev, e => e.preventDefault()));
+</script>
 </body>
 </html>
