@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<title>Home</title>
+<style>
+  html, body { margin: 0; background: #ffffff; touch-action: pan-y; }
+  #frame { background: #ffffff; }
+  #page { position: relative; width: 100%; }
+  #page img { display: block; width: 100%; height: auto; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+  .hs { position: absolute; display: block; -webkit-tap-highlight-color: transparent; }
+  .dt { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; line-height: 1; pointer-events: none;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
+  .dt b { font-weight: 700; margin-right: .3em; }
+  .dt i { font-style: normal; font-weight: 500; }
+  .cover { position: absolute; left: 0; top: 0; width: 100%; height: 9.03%; background: #ffffff; }
+  #pin { position: fixed; top: 0; left: 0; width: 100%; z-index: 10; height: calc(100vw * 0.18034);
+         background: url("age1.png") no-repeat 0 0 / 100% auto; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="page">
+    <img src="age1.png">
+    <div class="cover"></div>
+    <div class="dt" style="left:14.19%;top:10.92%;width:71.11%;height:3.17%;background:#ffffff;color:#1f2a37"><span><b>Last refreshed:</b><i class="t"></i></span></div>
+    <a class="hs" href="identity.html" style="left:36.58%;top:61.43%;width:23.93%;height:3.51%"></a>
+    <a class="hs" href="ticket.html" style="left:7.35%;top:61.94%;width:24.10%;height:3.17%"></a>
+    <a class="hs" href="qrcode.html" style="left:59.49%;top:48.50%;width:27.86%;height:3.77%"></a>
+  </div>
+</div>
+<div id="pin">
+    <a class="hs" href="home.html" style="left:1.54%;top:21.33%;width:8.03%;height:37.91%"></a>
+</div>
+<script>
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { e.preventDefault(); });
+  });
+  (function () {
+    var D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    function stamp() {
+      var d = new Date(), h = d.getHours(), m = d.getMinutes();
+      return D[d.getDay()] + ' ' + d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear() + ' ' +
+             (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? 'am' : 'pm');
+    }
+    function fit() {
+      document.querySelectorAll('.dt').forEach(function (el) {
+        var s = el.firstElementChild, fs = el.clientHeight * 0.62;
+        el.style.fontSize = fs + 'px';
+        while (s.offsetWidth > el.clientWidth - 4 && fs > 6) { fs -= 1; el.style.fontSize = fs + 'px'; }
+      });
+    }
+    function tick() {
+      document.querySelectorAll('.dt .t').forEach(function (t) { t.textContent = stamp(); });
+      fit();
+    }
+    tick();
+    setInterval(tick, 1000);
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', tick);
+  })();
+  (function () {
+    var seen = {}, keep = [];
+    function warm(url) {
+      if (seen[url]) return; seen[url] = 1;
+      fetch(url).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+        var base = new URL(url, location.href), re = /<img[^>]+src="([^"]+)"|url[(]"([^"]+)"[)]/g, m;
+        while ((m = re.exec(html))) {
+          var im = new Image(); im.src = new URL(m[1] || m[2], base).href; keep.push(im);
+        }
+      }).catch(function () {});
+    }
+    window.warm = warm;
+    function run() {
+      document.querySelectorAll('a.hs').forEach(function (a) {
+        var h = a.getAttribute('href') || '';
+        if (!h || h === '#' || h.indexOf('javascript:') === 0 || /^[a-z]+:/i.test(h)) return;
+        warm(h);
+      });
+      document.querySelectorAll('.cd').forEach(function (c) { var g = c.getAttribute('data-go'); if (g) warm(g); });
+    }
+    window.addEventListener('load', function () { setTimeout(run, 400); });
+  })();
+</script>
+</body>
+</html>
