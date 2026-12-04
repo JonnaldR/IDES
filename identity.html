@@ -21,13 +21,13 @@
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
   .dt b { font-weight: 700; margin-right: .3em; }
   .dt i { font-style: normal; font-weight: 500; }
-  .sl { position: absolute; box-sizing: border-box; display: flex; padding: 0.682vw; border-radius: 999px; background: #ffffff; border: 1.5px solid #e8e9ec;
-        font: 600 3.897vw/1 "Figtree", -apple-system, "SF Pro Text", system-ui, sans-serif; }
-  .slp { position: absolute; top: 0.682vw; bottom: 0.682vw; left: 0.682vw; width: calc((100% - 1.364vw) / 3); border-radius: 999px; background: #2b3340; transition: transform .3s cubic-bezier(.4, 0, .2, 1); }
+  .sl { position: absolute; box-sizing: border-box; display: flex; padding: 0.658vw; border-radius: 999px; background: #ffffff; border: 1.5px solid #e8e9ec;
+        font: 600 3.761vw/1 "Figtree", -apple-system, "SF Pro Text", system-ui, sans-serif; }
+  .slp { position: absolute; top: 0.658vw; bottom: 0.658vw; left: 0.658vw; width: calc((100% - 1.316vw) / 3); border-radius: 999px; background: #2b3340; transition: transform .3s cubic-bezier(.4, 0, .2, 1); }
   .sl a { position: relative; z-index: 1; flex: 1 1 0; display: flex; align-items: center; justify-content: center; color: #666b7a; text-decoration: none; transition: color .25s; -webkit-tap-highlight-color: transparent; }
   .sl a.on { color: #ffffff; }
-  .cover { position: absolute; left: 0; top: 0; width: 100%; height: 7.85%; background: #ffffff; }
-  #pin { position: fixed; top: 0; left: 0; width: 100%; z-index: 10; height: calc(100vw * 0.17692);
+  .cover { position: absolute; left: 0; top: 0; width: 100%; height: 7.70%; background: #ffffff; }
+  #pin { position: fixed; top: 0; left: 0; width: 100%; z-index: 10; height: calc(100vw * 0.17351);
          background: url("identity1.png") no-repeat 0 0 / 100% auto; }
 </style>
 </head>
@@ -36,18 +36,18 @@
   <div id="page">
     <img src="identity1.png">
     <div class="cover"></div>
-    <div class="dt" style="left:15.38%;top:9.74%;width:69.23%;height:2.58%;background:#ffffff;color:#1f2a37"><span><b>Last refreshed:</b><i class="t"></i></span></div>
-    <a class="hs" href="qrcode.html" style="left:58.97%;top:42.19%;width:29.74%;height:4.63%"></a>
-  <div class="sl" id="sl" style="left:4.10%;top:54.40%;width:91.45%;height:4.32%">
-    <div class="slp" id="slp" style="transform: translateX(0%)"></div>
-    <a href="ticket.html" class="on">Ticket</a>
-    <a href="identity.html">Identity</a>
+    <a class="hs" href="qrcode.html" style="left:59.83%;top:43.26%;width:27.86%;height:3.11%"></a>
+    <div class="dt" style="left:15.21%;top:9.36%;width:69.74%;height:2.81%;background:#ffffff;color:#1f2a37"><span><b>Last refreshed:</b><i class="t"></i></span></div>
+  <div class="sl" id="sl" style="left:4.79%;top:54.48%;width:90.09%;height:4.17%">
+    <div class="slp" id="slp" style="transform: translateX(100%)"></div>
+    <a href="ticket.html">Licence</a>
+    <a href="identity.html" class="on">Identity</a>
     <a href="age.html">Age</a>
   </div>
   </div>
 </div>
 <div id="pin">
-    <a class="hs" href="home.html" style="left:1.54%;top:14.98%;width:8.89%;height:57.97%"></a>
+    <a class="hs" href="home.html" style="left:0.00%;top:0.00%;width:10.26%;height:69.46%"></a>
 </div>
 <script>
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) {
@@ -78,7 +78,7 @@
     window.addEventListener('load', tick);
   })();
   (function () {
-    var slp = document.getElementById('slp'), links = document.querySelectorAll('#sl a'), ME = 0, busy = false;
+    var slp = document.getElementById('slp'), links = document.querySelectorAll('#sl a'), ME = 1, busy = false;
     function set(n) {
       slp.style.transform = 'translateX(' + (n * 100) + '%)';
       for (var k = 0; k < links.length; k++) links[k].classList.toggle('on', k === n);
