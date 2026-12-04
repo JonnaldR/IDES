@@ -8,6 +8,9 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
 <title>Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600&display=swap" rel="stylesheet">
 <style>
   html, body { margin: 0; background: #ffffff; touch-action: pan-y; }
   #frame { background: #ffffff; }
@@ -18,8 +21,13 @@
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
   .dt b { font-weight: 700; margin-right: .3em; }
   .dt i { font-style: normal; font-weight: 500; }
-  .cover { position: absolute; left: 0; top: 0; width: 100%; height: 3.99%; background: #ffffff; }
-  #pin { position: fixed; top: 0; left: 0; width: 100%; z-index: 10; height: calc(100vw * 0.17692);
+  .sl { position: absolute; box-sizing: border-box; display: flex; padding: 0.670vw; border-radius: 999px; background: #ffffff; border: 1.5px solid #e8e9ec;
+        font: 600 3.829vw/1 "Figtree", -apple-system, "SF Pro Text", system-ui, sans-serif; }
+  .slp { position: absolute; top: 0.670vw; bottom: 0.670vw; left: 0.670vw; width: calc((100% - 1.340vw) / 3); border-radius: 999px; background: #2b3340; transition: transform .3s cubic-bezier(.4, 0, .2, 1); }
+  .sl a { position: relative; z-index: 1; flex: 1 1 0; display: flex; align-items: center; justify-content: center; color: #666b7a; text-decoration: none; transition: color .25s; -webkit-tap-highlight-color: transparent; }
+  .sl a.on { color: #ffffff; }
+  .cover { position: absolute; left: 0; top: 0; width: 100%; height: 4.34%; background: #ffffff; }
+  #pin { position: fixed; top: 0; left: 0; width: 100%; z-index: 10; height: calc(100vw * 0.19231);
          background: url("ticket1.png") no-repeat 0 0 / 100% auto; }
 </style>
 </head>
@@ -28,13 +36,18 @@
   <div id="page">
     <img src="ticket1.png">
     <div class="cover"></div>
-    <div class="dt" style="left:15.73%;top:5.27%;width:68.89%;height:1.35%;background:#ffffff;color:#1f2a37"><span><b>Last refreshed:</b><i class="t"></i></span></div>
-    <a class="hs" href="qrcode.html" style="left:60.85%;top:22.13%;width:26.67%;height:2.05%"></a>
-    <a class="hs" href="barcode.html" style="left:85.81%;top:95.33%;width:12.82%;height:3.05%"></a>
+    <a class="hs" href="barcode.html" style="left:85.98%;top:95.18%;width:11.45%;height:2.97%"></a>
+    <div class="dt" style="left:15.38%;top:5.34%;width:69.40%;height:1.39%;background:#ffffff;color:#1f2a37"><span><b>Last refreshed:</b><i class="t"></i></span></div>
+  <div class="sl" id="sl" style="left:4.62%;top:28.00%;width:91.11%;height:2.16%">
+    <div class="slp" id="slp" style="transform: translateX(0%)"></div>
+    <a href="ticket.html" class="on">Licence</a>
+    <a href="identity.html">Identity</a>
+    <a href="age.html">Age</a>
+  </div>
   </div>
 </div>
 <div id="pin">
-    <a class="hs" href="home.html" style="left:0.68%;top:22.71%;width:8.72%;height:57.00%"></a>
+    <a class="hs" href="home.html" style="left:0.00%;top:23.56%;width:12.48%;height:61.33%"></a>
 </div>
 <script>
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) {
@@ -64,7 +77,24 @@
     window.addEventListener('resize', fit);
     window.addEventListener('load', tick);
   })();
-    (function () {
+  (function () {
+    var slp = document.getElementById('slp'), links = document.querySelectorAll('#sl a'), ME = 0, busy = false;
+    function set(n) {
+      slp.style.transform = 'translateX(' + (n * 100) + '%)';
+      for (var k = 0; k < links.length; k++) links[k].classList.toggle('on', k === n);
+    }
+    Array.prototype.forEach.call(links, function (a, i) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (i === ME || busy) return;
+        busy = true; set(i);
+        var h = a.getAttribute('href');
+        if (h && h !== '#') setTimeout(function () { location.replace(h); }, 300); else busy = false;
+      });
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { busy = false; set(ME); } });
+  })();
+  (function () {
     var seen = {}, keep = [];
     function warm(url) {
       if (seen[url]) return; seen[url] = 1;
@@ -77,9 +107,10 @@
     }
     window.warm = warm;
     function run() {
-      document.querySelectorAll('a.hs').forEach(function (a) {
+      document.querySelectorAll('a.hs, .sl a').forEach(function (a) {
         var h = a.getAttribute('href') || '';
         if (!h || h === '#' || h.indexOf('javascript:') === 0 || /^[a-z]+:/i.test(h)) return;
+        if (new URL(h, location.href).pathname === location.pathname) return;
         warm(h);
       });
       document.querySelectorAll('.cd').forEach(function (c) { var g = c.getAttribute('data-go'); if (g) warm(g); });
