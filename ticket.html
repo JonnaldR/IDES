@@ -15,40 +15,46 @@
   html, body { margin: 0; background: #ffffff; touch-action: pan-y; }
   #frame { background: #ffffff; }
   #page { position: relative; width: 100%; }
+  #frame { position: relative; z-index: 1; }
   #page img { display: block; width: 100%; height: auto; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
   .hs { position: absolute; display: block; -webkit-tap-highlight-color: transparent; }
   .dt { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; line-height: 1; pointer-events: none;
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
   .dt b { font-weight: 700; margin-right: .3em; }
   .dt i { font-style: normal; font-weight: 500; }
-  .sl { position: absolute; box-sizing: border-box; display: flex; padding: 0.634vw; border-radius: 999px; background: #ffffff; border: 1.5px solid #e8e9ec;
-        font: 600 3.624vw/1 "Figtree", -apple-system, "SF Pro Text", system-ui, sans-serif; }
-  .slp { position: absolute; top: 0.634vw; bottom: 0.634vw; left: 0.634vw; width: calc((100% - 1.268vw) / 3); border-radius: 999px; background: #2b3340; transition: transform .3s cubic-bezier(.4, 0, .2, 1); }
+  .sl { position: absolute; box-sizing: border-box; display: flex; padding: 0.718vw; border-radius: 999px; background: #ffffff; border: 1.5px solid #e8e9ec;
+        font: 600 4.103vw/1 "Figtree", -apple-system, "SF Pro Text", system-ui, sans-serif; }
+  .slp { position: absolute; top: 0.718vw; bottom: 0.718vw; left: 0.718vw; width: calc((100% - 1.436vw) / 3); border-radius: 999px; background: #2b3340; transition: transform .3s cubic-bezier(.4, 0, .2, 1); }
   .sl a { position: relative; z-index: 1; flex: 1 1 0; display: flex; align-items: center; justify-content: center; color: #666b7a; text-decoration: none; transition: color .25s; -webkit-tap-highlight-color: transparent; }
   .sl a.on { color: #ffffff; }
-  .cover { position: absolute; left: 0; top: 0; width: 100%; height: 4.34%; background: #ffffff; }
-  #pin { position: fixed; top: 0; left: 0; width: 100%; z-index: 10; height: calc(100vw * 0.19231);
+  #pull { position: fixed; z-index: 0; pointer-events: none; width: 5.299vw; height: 5.299vw; left: 49.915vw; top: 23.761vw;
+          margin: -2.650vw 0 0 -2.650vw; box-sizing: border-box; border-radius: 50%;
+          border: 0.53vw solid rgba(0,0,0,.12); border-top-color: #22c55e; animation: pullspin 1s linear infinite; }
+  @keyframes pullspin { to { transform: rotate(360deg); } }
+  .cover { position: absolute; left: 0; top: 0; width: 100%; height: 4.94%; background: #ffffff; }
+  #pin { position: fixed; top: 0; left: 0; width: 100%; z-index: 10; height: calc(100vw * 0.21282);
          background: url("ticket1.png") no-repeat 0 0 / 100% auto; }
 </style>
 </head>
 <body>
+<div id="pull"></div>
 <div id="frame">
   <div id="page">
     <img src="ticket1.png">
     <div class="cover"></div>
-    <a class="hs" href="qrcode.html" style="left:60.85%;top:22.17%;width:26.84%;height:1.93%"></a>
-    <a class="hs" href="barcode.html" style="left:85.64%;top:95.64%;width:10.43%;height:2.62%"></a>
-    <div class="dt" style="left:14.87%;top:5.31%;width:70.43%;height:1.35%;background:#ffffff;color:#1f2a37"><span><b>Last refreshed:</b><i class="t"></i></span></div>
-  <div class="sl" id="sl" style="left:4.79%;top:28.11%;width:90.77%;height:2.05%">
+    <a class="hs" href="qrcode.html" style="left:60.85%;top:23.49%;width:26.84%;height:2.18%"></a>
+    <div class="dt" style="left:14.53%;top:6.28%;width:71.11%;height:1.47%;background:#ffffff;color:#1f2a37"><span><b>Last refreshed:</b><i class="t"></i></span></div>
+    <a class="hs" href="barcode.html" style="left:87.18%;top:95.92%;width:8.72%;height:2.34%"></a>
+  <div class="sl" id="sl" style="left:4.62%;top:29.75%;width:91.28%;height:2.38%">
     <div class="slp" id="slp" style="transform: translateX(0%)"></div>
-    <a href="ticket.html" class="on">Licence</a>
-    <a href="identity.html">Identity</a>
+    <a href="ticket.html" class="on">License</a>
+    <a href="identity.html">Identity </a>
     <a href="age.html">Age</a>
   </div>
   </div>
 </div>
 <div id="pin">
-    <a class="hs" href="home.html" style="left:0.00%;top:17.33%;width:11.11%;height:54.22%"></a>
+    <a class="hs" href="home.html" style="left:2.22%;top:34.14%;width:5.81%;height:48.19%"></a>
 </div>
 <script>
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) {
